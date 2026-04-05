@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Sparkles, CheckCircle } from 'lucide-react';
+import { Sparkles, CheckCircle, Clock } from 'lucide-react';
 import { resetPassword } from '../../api/auth';
 import './AuthStyle.css';
 
@@ -11,7 +11,7 @@ export default function ResetPassword() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  
+
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
 
@@ -20,7 +20,7 @@ export default function ResetPassword() {
     if (password !== confirmPassword) {
       return setError('Passwords do not match');
     }
-    
+
     setIsLoading(true);
     setError('');
     setMessage('');
@@ -68,38 +68,45 @@ export default function ResetPassword() {
           <p className="auth-subtitle">Ensure your new password is at least 6 characters.</p>
         </div>
 
+        <div className="cold-start-note">
+          <Clock size={16} />
+          <span>
+            <b>Quick Tip:</b> Initial request may take a few seconds as our service wakes up
+          </span>
+        </div>
+
         {error && <div className="form-error">{error}</div>}
-        
+
         {!token && (
-           <div className="form-error">Invalid or missing reset token. Please check your link.</div>
+          <div className="form-error">Invalid or missing reset token. Please check your link.</div>
         )}
 
         {token && (
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="input-group">
               <label htmlFor="password">New Password</label>
-              <input 
-                id="password" 
-                type="password" 
-                className="auth-input" 
+              <input
+                id="password"
+                type="password"
+                className="auth-input"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                required 
+                required
                 minLength={6}
               />
             </div>
-            
+
             <div className="input-group">
               <label htmlFor="confirmPassword">Confirm New Password</label>
-              <input 
-                id="confirmPassword" 
-                type="password" 
-                className="auth-input" 
+              <input
+                id="confirmPassword"
+                type="password"
+                className="auth-input"
                 placeholder="••••••••"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                required 
+                required
                 minLength={6}
               />
             </div>

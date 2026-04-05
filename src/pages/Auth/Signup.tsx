@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, Clock } from 'lucide-react';
 import { signup } from '../../api/auth';
 import './AuthStyle.css';
 
@@ -42,45 +42,52 @@ export default function Signup() {
           <p className="auth-subtitle">Start navigating your tech career today.</p>
         </div>
 
+        <div className="cold-start-note">
+          <Clock size={16} />
+          <span>
+            <b>Quick Tip:</b> Initial request may take a few seconds as our service wakes up
+          </span>
+        </div>
+
         {error && <div className="form-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="input-group">
             <label htmlFor="name">Full Name</label>
-            <input 
-              id="name" 
-              type="text" 
-              className="auth-input" 
+            <input
+              id="name"
+              type="text"
+              className="auth-input"
               placeholder="John Doe"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              required 
+              required
             />
           </div>
 
           <div className="input-group">
             <label htmlFor="email">Email</label>
-            <input 
-              id="email" 
-              type="email" 
-              className="auth-input" 
+            <input
+              id="email"
+              type="email"
+              className="auth-input"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required 
+              required
             />
           </div>
 
           <div className="input-group">
             <label htmlFor="password">Password</label>
-            <input 
-              id="password" 
-              type="password" 
-              className="auth-input" 
+            <input
+              id="password"
+              type="password"
+              className="auth-input"
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required 
+              required
               minLength={6}
             />
           </div>

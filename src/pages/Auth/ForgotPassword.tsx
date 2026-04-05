@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowLeft } from 'lucide-react';
+import { Sparkles, ArrowLeft, Clock } from 'lucide-react';
 import { forgotPassword } from '../../api/auth';
 import './AuthStyle.css';
 
@@ -41,20 +41,27 @@ export default function ForgotPassword() {
           <p className="auth-subtitle">Enter your email and we'll send a link to reset your password.</p>
         </div>
 
+        <div className="cold-start-note">
+          <Clock size={16} />
+          <span>
+            <b>Quick Tip:</b> Initial request may take a few seconds as our service wakes up
+          </span>
+        </div>
+
         {error && <div className="form-error">{error}</div>}
         {message && <div className="form-success">{message}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
           <div className="input-group">
             <label htmlFor="email">Email address</label>
-            <input 
-              id="email" 
-              type="email" 
-              className="auth-input" 
+            <input
+              id="email"
+              type="email"
+              className="auth-input"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required 
+              required
             />
           </div>
 
